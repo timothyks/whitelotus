@@ -22,17 +22,26 @@
   <main>
 
     <section id="events">
+      <div class="season-record" aria-live="polite">
+        <h2>2026-2027 Season Record</h2>
+        <div class="season-stats">
+          <div class="season-stat">
+            <span class="stat-label">Wins</span>
+            <strong id="season-wins">0</strong>
+          </div>
+          <div class="season-stat">
+            <span class="stat-label">Losses</span>
+            <strong id="season-losses">0</strong>
+          </div>
+          <div class="season-stat">
+            <span class="stat-label">Win %</span>
+            <strong id="season-win-rate">0%</strong>
+          </div>
+        </div>
+      </div>
       <h2>Upcoming Events</h2>
       <p>Want to meet us in person or see our robots in action? Check out our upcoming events!</p>
       <div class="cards">
-        <div class="card has-icon" style="--card-bg: #eaf1ff; --card-border: #005eff;">
-          <img src="images/fprobotics.webp" alt="FPHS Robotics logo" class="card-icon">
-          <div class="card-body">
-            <h3>Bruin in the Den | VEX V5 Robotics Competition</h3>
-            <p>October 24, 2026</p>
-            <a href="https://events.vex.com/robot-competitions/vex-robotics-competition/RE-V5RC-26-4219.html" target="_blank">events.vex.com page</a>
-          </div>
-        </div>
         <div class="card has-icon" style="--card-bg: #fffbe7; --card-border: #ffbb00;">
           <img src="images/vexv5roboticscompetition.webp" alt="VEX V5 Robotics Competition logo" class="card-icon">
           <div class="card-body">
@@ -68,7 +77,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="past-events">
       <h2>Past Events</h2>
       <div class="cards">
         <div class="card has-icon past-event-card" style="--card-bg: #ffffff; --card-border: #cecece;">
@@ -95,6 +104,30 @@
             </div>
           </div>
         </div>
+        <div class="card has-icon past-event-card" style="--card-bg: #ffffff; --card-border: #cecece;">
+          <img src="images/fprobotics.webp" alt="FP Robotics logo" class="card-icon">
+          <div class="card-body">
+            <h3>Bruin in the Den | VEX V5 Robotics Competition</h3>
+            <p>October 24, 2026</p>
+            <a href="https://events.vex.com/robot-competitions/vex-robotics-competition/RE-V5RC-26-4219.html" target="_blank">events.vex.com page</a>
+          </div>
+          <div class="result-panel" aria-label="Past-event results">
+            <div class="score-row">
+              <div class="score-group wins-group">
+                <span>Wins</span>
+                <div class="score-box wins-box" aria-label="Wins">3</div>
+              </div>
+              <div class="score-group losses-group">
+                <span>Losses</span>
+                <div class="score-box losses-box" aria-label="Losses">3</div>
+              </div>
+            </div>
+            <div class="standing-field" aria-label="Final ranking">
+              <span>Final Ranking</span>
+              <div class="standing-input">22nd</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -103,6 +136,26 @@
   <footer>
     <p>Site developed by Timothy Stepanus  ·  &copy; 2026 Lotus Robotics</p>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wins = [...document.querySelectorAll('.wins-box')].map((el) => Number(el.textContent.trim()) || 0);
+      const losses = [...document.querySelectorAll('.losses-box')].map((el) => Number(el.textContent.trim()) || 0);
+
+      const totalWins = wins.reduce((sum, value) => sum + value, 0);
+      const totalLosses = losses.reduce((sum, value) => sum + value, 0);
+      const totalGames = totalWins + totalLosses;
+      const winRate = totalGames ? ((totalWins / totalGames) * 100).toFixed(1) : '0.0';
+
+      const winsEl = document.getElementById('season-wins');
+      const lossesEl = document.getElementById('season-losses');
+      const winRateEl = document.getElementById('season-win-rate');
+
+      if (winsEl) winsEl.textContent = totalWins;
+      if (lossesEl) lossesEl.textContent = totalLosses;
+      if (winRateEl) winRateEl.textContent = `${winRate}%`;
+    });
+  </script>
 
 </body>
 </html>

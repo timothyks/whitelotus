@@ -179,8 +179,51 @@ section h2:hover {
 }
 
 #events .cards,
-#team .cards {
+#team .cards,
+.past-events .cards {
   grid-template-columns: 1fr;
+}
+
+.season-record {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 1.2);
+  margin-bottom: var(--space);
+}
+
+.season-record h2 {
+  margin-bottom: 0.75rem;
+}
+
+.season-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+
+.season-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 0.8rem 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+
+.season-stat strong {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  color: var(--color-text);
 }
 
 .card {
@@ -370,9 +413,35 @@ section h2:hover {
 
 /* ===== Team member cards ===== */
 .team-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space);
+  overflow: hidden;
+}
+
+.member-photo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 38%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  opacity: 0.90;
+  filter: none;
+  pointer-events: none;
+  transform: translateX(8%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 90%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 90%, rgba(0, 0, 0, 0) 100%);
+}
+
+.team-card .card-body {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  max-width: 62%;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
 .portrait {
